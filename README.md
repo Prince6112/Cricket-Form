@@ -24,12 +24,14 @@ Queries contacts shown on the page: **Dr. Rohit Jethale, 93733 13346**, **Gaurav
 - **Size chart:** Indian sizes S–3XL, chest and length in inches, with a measuring diagram and a "How do I pick my size?" note.
 - **Live jersey preview:** front and back, showing the typed name and number. The front carries the CCL logo and the chest sponsor: gold Majestique monogram, "MAJESTIQUE", "KCM", "Kothrud Central Mall", "ELITE COMMERCIAL SPACES". The sleeves follow the Half/Full choice.
 - **Sleeves:** required Half / Full choice next to the T-shirt size, saved in a "Sleeves" column (last column of each tab).
-- **Contact:** "For any queries" block with Call and WhatsApp buttons for Dr. Rohit Jethale, Gaurav Mundada and Tushar Lohe.
+- **Contact:** the Call/WhatsApp contact cards were removed (4 Dec). The three names and numbers are now only in the footer, under "For any queries", and on the success screen.
+- **Sponsors card (4 Dec):** "Our Sponsors" card with emojis. Title sponsor Majestique Landmarks (Preeti & Kailash Mundada), then Team, Jersey, Toss Ka Boss, Balls, 8 Ka Dum and Trophy sponsors. Edit them in `SPONSORS` in `config.js`.
 - **Bands:** gold "Team Owners" band and "LIVE" players band, scrolling across, below the hero.
 - **Jersey board:** rows of hangers with every player's jersey, newest first; new ones swing in.
 - **Google Sheet connected:** `SCRIPT_URL` is set, so registrations are saved for real. Tested on 27 Nov: Boys and Girls entries saved to the right tabs, a repeat WhatsApp number is refused, and the player list feeds the bands and board.
 
 ### To do
+- [ ] **Publish the 4 Dec changes** (sponsors card, contact cards removed, queries in footer) to `main` of `Prince6112/netlify-cricket`.
 - [x] **Published the 27 Nov changes** (new logo everywhere, 5–7 Feb dates, longer logo blast, jersey chest sponsor, half/full sleeves, three contacts) to the live site.
 - [x] **Apps Script redeployed** with the sleeves version (27 Nov). The first real registration adds the "Sleeves" header to each tab by itself.
 - [ ] **Real test from a phone**, including a photo. Check the row appears and the jersey shows on the board within about 30 s. Only direct requests to the script were tested so far, not the page itself against Google.
@@ -83,7 +85,7 @@ The web app is deployed with **Execute as: Me** (it runs as the sheet owner's Go
 | `index.html` | The page: welcome screen, blast, hero, bands, jersey board, forms, contact |
 | `style.css` | Styling |
 | `app.js` | Welcome + blast, music, bands, jersey board, Boys/Girls switch, form checks, live preview, size chart, photo, submit |
-| `config.js` | **Settings:** `SCRIPT_URL`, title sponsor, `TEAM_OWNERS`, `TOTAL_JERSEYS`, sample players, refresh time |
+| `config.js` | **Settings:** `SCRIPT_URL`, title sponsor, `SPONSORS`, `TEAM_OWNERS`, `TOTAL_JERSEYS`, sample players, refresh time |
 | `_redirects` | Short links `/boys` and `/girls` |
 | `netlify.toml` | Netlify headers and caching |
 | `apps-script/Code.gs` | The Google Sheet script (copy of what's pasted into the sheet's Apps Script) |

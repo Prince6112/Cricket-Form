@@ -78,6 +78,29 @@
     }
   })();
 
+  /* ---------- all sponsors ---------- */
+  (function sponsors() {
+    var list = document.getElementById("sponsorList");
+    (CFG.SPONSORS || []).forEach(function (g) {
+      var names = (g.names || []).filter(function (n) { return (n || "").trim(); });
+      if (!names.length) return;
+      var li = document.createElement("li");
+      li.className = "sp-item";
+      var role = document.createElement("p");
+      role.className = "sp-role";
+      role.textContent = (g.icon ? g.icon + " " : "") + (g.role || "Sponsor");
+      li.appendChild(role);
+      names.forEach(function (n) {
+        var p = document.createElement("p");
+        p.className = "sp-name";
+        p.textContent = n.trim();
+        li.appendChild(p);
+      });
+      list.appendChild(li);
+    });
+    list.hidden = !list.children.length;
+  })();
+
   /* ---------- music ---------- */
   var audio = document.getElementById("anthem");
   var mBtn = document.getElementById("musicBtn"), mLbl = document.getElementById("musicLbl");

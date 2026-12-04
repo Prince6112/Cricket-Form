@@ -10,8 +10,26 @@ window.CCL_CONFIG = {
   TITLE_SPONSOR: {
     NAME: "Majestique Landmarks",
     LOGO: "",
-    TAGLINE: ""
+    TAGLINE: "Preeti & Kailash Mundada"
   },
+
+  // All other sponsors, shown under the title sponsor in the "Our Sponsors" card.
+  // icon: an emoji; role: the sponsorship; names: one or more names.
+  SPONSORS: [
+    { icon: "🤝", role: "Team Sponsors", names: [
+      "Dimple & Sanjay Jain",
+      "Anuradha & Kalpesh Bhutada",
+      "Trupti & Mukund Mundada",
+      "Shweta & Sushant Palesha",
+      "Anita & Mangesh Karwa",
+      "Mehul Shah"
+    ] },
+    { icon: "👕", role: "Jersey Sponsor",       names: ["Neeta & Bhushan Semlani"] },
+    { icon: "🪙", role: "Toss Ka Boss Sponsor", names: ["Sakshi & Ankit Rathi"] },
+    { icon: "🏏", role: "Balls Sponsor",        names: ["Sneha & Vinay Sancheti"] },
+    { icon: "💥", role: "8 Ka Dum Sponsor",     names: ["Amruta & Jinesh Shingavi"] },
+    { icon: "🏆", role: "Trophy Sponsor",       names: ["Neelam & Mahavir Nagori"] }
+  ],
 
   // Team owners, shown in the gold "Team Owners" band. Until names are added it says "Announcing soon".
   // Example: TEAM_OWNERS: ["Mr. Rohit Jethale", "Mr. Amit Shah"],

@@ -269,6 +269,13 @@ textarea { resize: vertical; min-height: 84px; line-height: 1.4; }
 .eyebrow { margin: 0; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .sponsor-card img { display: block; max-height: 90px; width: auto; margin: 12px auto 4px; }
 .sponsor-card h2 { font-size: 40px; }
+.title-sp { margin: 14px 0 0; }
+.sp-role { margin: 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); font-weight: 700; }
+.sponsor-card .sp-names { margin: 4px 0 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.sp-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.sp-list[hidden] { display: none; }
+.sp-item { border-top: 1px solid var(--line); padding-top: 14px; }
+.sp-name { margin: 3px 0 0; font-size: 17px; font-weight: 600; color: var(--navy); }
 
 /* ---------- arena: team owners + LIVE bands, jersey board ---------- */
 .arena {
@@ -380,23 +387,7 @@ html.gated .music { display: none; }
 }
 .cat-girls .cat-tag { background: #b82a77; }
 .switch { font-size: 14px; color: var(--muted); margin: 0; }
-.switch a, .foot a, .done a, .contact a { color: var(--blue); font-weight: 600; }
-
-/* ---------- contact ---------- */
-.contact {
-  margin-top: 16px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px;
-}
-.contact h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.people { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
-.person + .person { border-top: 1px solid var(--line); padding-top: 14px; }
-.contact .who { margin: 0 0 8px; font-size: 19px; }
-.contact .who a { text-decoration: none; white-space: nowrap; }
-.contact-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-.cbtn {
-  display: inline-block; min-width: 130px; padding: 10px 18px; border-radius: 999px; text-decoration: none;
-  font-weight: 700; color: #fff !important; background: var(--blue);
-}
-.cbtn.wa { background: #1fa855; }
+.switch a, .foot a, .done a { color: var(--blue); font-weight: 600; }
 
 /* ---------- blast: CCL logo pops in after "Chalo" ---------- */
 .blast {
@@ -437,6 +428,10 @@ html.gated .music { display: none; }
 .foot { text-align: center; color: var(--muted); font-size: 14px; padding: 8px 0 80px; }
 .foot p { margin: 4px 0; }
 .tags { font-size: 13px; color: var(--blue); }
+.queries { margin: 10px auto; }
+.queries p { margin: 2px 0; font-size: 15px; color: var(--ink); }
+.queries .q-head { font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; margin-bottom: 4px; }
+.queries a { white-space: nowrap; }
 
 @media (max-width: 560px) {
   .grid { grid-template-columns: 1fr; }

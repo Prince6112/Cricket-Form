@@ -25,6 +25,7 @@ Queries contacts shown on the page: **Dr. Rohit Jethale, 93733 13346**, **Gaurav
 - **Live jersey preview:** front and back, showing the typed name and number. The front carries the CCL logo and the chest sponsor: gold Majestique monogram, "MAJESTIQUE", "KCM", "Kothrud Central Mall", "ELITE COMMERCIAL SPACES". The sleeves follow the Half/Full choice.
 - **Sleeves:** required Half / Full choice next to the T-shirt size, saved in a "Sleeves" column (last column of each tab).
 - **Contact:** the Call/WhatsApp contact cards were removed (4 Dec). The three names and numbers are now only in the footer, under "For any queries", and on the success screen.
+- **Top title-sponsor strip removed (4 Dec):** the "Title sponsor Majestique Landmarks" pill under the hero logo is gone, since the sponsors card below lists it.
 - **Sponsors card (4 Dec):** "Our Sponsors" card with emojis. Title sponsor Majestique Landmarks (Preeti & Kailash Mundada), then Team, Jersey, Toss Ka Boss, Balls, 8 Ka Dum and Trophy sponsors. Edit them in `SPONSORS` in `config.js`.
 - **Bands:** gold "Team Owners" band and "LIVE" players band, scrolling across, below the hero.
 - **Jersey board:** rows of hangers with every player's jersey, newest first; new ones swing in.

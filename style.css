@@ -257,13 +257,6 @@ textarea { resize: vertical; min-height: 84px; line-height: 1.4; }
 .link { background: none; border: 0; color: var(--blue); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 8px; }
 
 /* ---------- title sponsor ---------- */
-.sponsor-strip {
-  display: inline-flex; align-items: center; gap: 10px; margin: 10px auto 2px; padding: 6px 14px;
-  border: 1px solid var(--line); border-radius: 999px; background: #fff;
-}
-.sponsor-strip span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.sponsor-strip b { color: var(--navy); }
-.sponsor-strip img { max-height: 34px; width: auto; }
 .sponsor-band { padding-bottom: 28px; }
 .sponsor-card { text-align: center; }
 .eyebrow { margin: 0; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); font-weight: 600; }

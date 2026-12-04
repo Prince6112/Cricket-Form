@@ -65,16 +65,12 @@
   (function sponsor() {
     var name = (SP.NAME || "").trim();
     if (!name) return;
-    document.getElementById("sponsorNameTop").textContent = name;
     document.getElementById("sponsorName").textContent = name;
     document.getElementById("sponsorTag").textContent = SP.TAGLINE || "";
     document.getElementById("sponsorFoot").textContent = " · Title sponsor " + name;
     if (SP.LOGO) {
-      ["sponsorLogoTop", "sponsorLogo"].forEach(function (id) {
-        var img = document.getElementById(id);
-        img.src = SP.LOGO; img.alt = name; img.hidden = false;
-      });
-      document.getElementById("sponsorNameTop").hidden = true; // logo says it
+      var img = document.getElementById("sponsorLogo");
+      img.src = SP.LOGO; img.alt = name; img.hidden = false;
     }
   })();
 

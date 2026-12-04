@@ -31,7 +31,7 @@ Queries contacts shown on the page: **Dr. Rohit Jethale, 93733 13346**, **Gaurav
 - **Google Sheet connected:** `SCRIPT_URL` is set, so registrations are saved for real. Tested on 27 Nov: Boys and Girls entries saved to the right tabs, a repeat WhatsApp number is refused, and the player list feeds the bands and board.
 
 ### To do
-- [ ] **Publish the 4 Dec changes** (sponsors card, contact cards removed, queries in footer) to `main` of `Prince6112/netlify-cricket`.
+- [x] **Published the 4 Dec changes** (sponsors card, contact cards removed, queries in footer) to the live site.
 - [x] **Published the 27 Nov changes** (new logo everywhere, 5–7 Feb dates, longer logo blast, jersey chest sponsor, half/full sleeves, three contacts) to the live site.
 - [x] **Apps Script redeployed** with the sleeves version (27 Nov). The first real registration adds the "Sleeves" header to each tab by itself.
 - [ ] **Real test from a phone**, including a photo. Check the row appears and the jersey shows on the board within about 30 s. Only direct requests to the script were tested so far, not the page itself against Google.

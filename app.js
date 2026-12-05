@@ -193,9 +193,15 @@
     return w.length > 1 ? w[0] + " " + w[w.length - 1].charAt(0).toUpperCase() : w[0];
   }
   // every registered player's jersey on hangers; newest first, new arrivals swing in
+  // newest jerseys only, so the board stays short and the page scrolls freely on phones
+  var BOARD_MAX = 30;
   function renderBoard(list, realCount) {
     var first = shownKits === null, seen = {};
-    var html = list.map(function (p) {
+    var more = Math.max(0, list.length - BOARD_MAX);
+    var boardMore = document.getElementById("boardMore");
+    boardMore.textContent = more ? "+ " + more + " more players in the auction pool 🏏" : "";
+    boardMore.hidden = !more;
+    var html = list.slice(0, BOARD_MAX).map(function (p) {
       var key = (p.n || "").toLowerCase() + "|" + p.j;
       seen[key] = 1;
       var isNew = !first && !shownKits[key];
@@ -205,7 +211,7 @@
     });
     var left = TOTAL_JERSEYS ? Math.max(0, TOTAL_JERSEYS - realCount) : 0;
     // empty hangers for the jerseys still available (capped so the board stays light)
-    for (var i = 0; i < Math.min(left, 30); i++) {
+    for (var i = 0; i < Math.min(left, more ? 0 : 30); i++) {
       html.push("<figure class=\"kit ghost\"><svg viewBox=\"0 -18 100 118\"><use href=\"#jerseyGhost\"/></svg><figcaption>Aapki?</figcaption></figure>");
     }
     board.innerHTML = html.join("");
@@ -283,8 +289,11 @@
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res || !res.ok || !Array.isArray(res.players)) return;
-        players = res.players;
-        total = res.count;
+        // test registrations ("TEST … (delete me)") never show and are not counted
+        var isTest = function (p) { return /\(delete me\)/i.test(p.n || ""); };
+        var tests = res.players.filter(isTest).length;
+        players = res.players.filter(function (p) { return !isTest(p); });
+        total = Math.max(0, (res.count || 0) - tests);
         // drop local entries once the server list includes them
         mine = mine.filter(function (m) { return !players.some(function (p) { return (p.n || "").toLowerCase() === m.n.toLowerCase(); }); });
         renderTicker();
@@ -331,11 +340,12 @@
   form.addEventListener("change", markSize);
 
   /* ---------- playing / non-playing ---------- */
-  var playOnly = document.getElementById("playOnly");
+  var playOnly = document.getElementById("playOnly"), practiceField = document.getElementById("practiceField");
   function isPlaying() { return val("playing") !== "Non-playing"; }
   function syncPlaying() {
     playOnly.hidden = !isPlaying();
-    if (!isPlaying()) { setError("role", ""); setError("batHand", ""); }
+    practiceField.hidden = !isPlaying(); // practice is asked of playing members only
+    if (!isPlaying()) { setError("role", ""); setError("batHand", ""); setError("practice", ""); }
   }
   Array.prototype.forEach.call(form.elements.playing, function (r) { r.addEventListener("change", syncPlaying); });
 
@@ -391,7 +401,7 @@
     mobile: function (v) { return /^[6-9]\d{9}$/.test(v) || "Enter a valid 10-digit mobile number"; },
     email: function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Enter a valid email or leave it blank"; },
     playing: function (v) { return !!v || "Please select"; },
-    practice: function (v) { return !!v || "Please select"; },
+    practice: function (v) { return !isPlaying() || !!v || "Please select"; },
     role: function (v) { return !isPlaying() || !!v || "Please pick your playing role"; },
     batHand: function (v) { return !isPlaying() || !!v || "Please select"; },
     jerseyName: function (v) { return v.length >= 1 || "Enter the name for your jersey"; },
@@ -487,7 +497,7 @@
 
     var data = { website: "" };
     FIELDS.forEach(function (f) { data[f] = val(f); });
-    if (!isPlaying()) { data.role = ""; data.batHand = ""; }
+    if (!isPlaying()) { data.role = ""; data.batHand = ""; data.practice = "N/A"; }
     data.photo = photoData;
     data.agree = "Yes";
     data.category = CAT;

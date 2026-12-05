@@ -253,8 +253,9 @@ textarea { resize: vertical; min-height: 84px; line-height: 1.4; }
   width: 64px; height: 64px; border-radius: 50%; background: var(--ok); color: #fff;
   font-size: 36px; display: grid; place-items: center; margin: 8px auto 6px;
 }
-.regid { background: var(--bg); border: 1px dashed var(--blue); border-radius: 12px; padding: 12px; margin: 16px auto; max-width: 300px; color: var(--muted); }
-.regid b { font-family: "Teko", sans-serif; font-size: 36px; color: var(--navy); letter-spacing: .04em; line-height: 1.1; }
+.done-q { margin: 14px auto 6px; }
+.done-q p { margin: 4px 0; white-space: nowrap; font-size: 16px; }
+.done-q .q-head { white-space: normal; color: var(--muted); font-size: 15px; }
 .link { background: none; border: 0; color: var(--blue); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 8px; }
 
 /* ---------- title sponsor ---------- */

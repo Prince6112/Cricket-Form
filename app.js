@@ -400,6 +400,7 @@
     name: function (v) { return v.length >= 2 || "Please enter your full name"; },
     mobile: function (v) { return /^[6-9]\d{9}$/.test(v) || "Enter a valid 10-digit mobile number"; },
     email: function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Enter a valid email or leave it blank"; },
+    photo: function () { return !!photoData || "Please add your photo (choose one or take a selfie)"; },
     playing: function (v) { return !!v || "Please select"; },
     practice: function (v) { return !isPlaying() || !!v || "Please select"; },
     role: function (v) { return !isPlaying() || !!v || "Please pick your playing role"; },
@@ -536,7 +537,6 @@
     document.getElementById("formCard").hidden = true;
     var card = document.getElementById("doneCard");
     document.getElementById("doneName").textContent = name;
-    document.getElementById("doneId").textContent = id;
     card.hidden = false;
     card.scrollIntoView({ behavior: "smooth", block: "start" });
     card.focus({ preventScroll: true });

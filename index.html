@@ -7,7 +7,8 @@
 <meta name="description" content="Player registration for Majestique Colours Cricket League 2027 — 5th, 6th & 7th February 2027. Register for the player auction.">
 <meta property="og:title" content="Majestique Colours Cricket League 2027 — Player Registration">
 <meta property="og:description" content="5th, 6th & 7th Feb 2027 · Register for the player auction">
-<meta property="og:image" content="assets/og-v2.jpg">
+<meta property="og:url" content="https://colours-ccl.netlify.app/">
+<meta property="og:image" content="https://colours-ccl.netlify.app/assets/og-v2.jpg">
 <meta name="theme-color" content="#1b3a8f">
 <link rel="icon" href="assets/icon-v3.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,7 +130,7 @@
             <input name="email" type="email" autocomplete="email" maxlength="80" placeholder="optional">
           </label>
           <div class="field full photo-field">
-            <span class="lbl">Your photo</span>
+            <span class="lbl">Your photo <span class="req">*</span></span>
             <div class="photo-row">
               <div class="photo-prev" id="phPrev"><img id="phImg" alt="" hidden><span id="phPh">📷</span></div>
               <div class="photo-actions">
@@ -354,9 +355,13 @@
     <div class="tick" aria-hidden="true">✓</div>
     <h2>You're in the auction pool! 🏆</h2>
     <p>Thank you, <b id="doneName"></b>. Your registration is confirmed.</p>
-    <p class="regid">Registration ID<br><b id="doneId"></b></p>
     <p class="sub">Take a screenshot of this page. The organisers will contact you on WhatsApp with auction details.</p>
-    <p class="sub">Any queries? Contact <b>Dr. Rohit Jethale</b> – <a href="tel:+919373313346">93733 13346</a>, <b>Gaurav Mundada</b> – <a href="tel:+919028478078">90284 78078</a> or <b>Tushar Lohe</b> – <a href="tel:+919028185515">90281 85515</a></p>
+    <div class="done-q">
+      <p class="q-head">For further queries, contact</p>
+      <p><b>Dr. Rohit Jethale</b> – <a href="tel:+919373313346">93733 13346</a></p>
+      <p><b>Gaurav Mundada</b> – <a href="tel:+919028478078">90284 78078</a></p>
+      <p><b>Tushar Lohe</b> – <a href="tel:+919028185515">90281 85515</a></p>
+    </div>
     <button type="button" class="link" id="againBtn">Register another player</button>
   </section>
 

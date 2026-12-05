@@ -3,7 +3,7 @@
 A mobile-friendly registration site for the player auction (5–7 Feb 2027), with **separate forms for boys and girls**.
 It needs no server of its own: Netlify hosts the page, and each registration becomes one row in a Google Sheet, which you can download as Excel any time.
 
-**Live site:** https://loquacious-starlight-5feb20.netlify.app
+**Live site:** https://colours-ccl.netlify.app (renamed from loquacious-starlight-5feb20 on 6 Dec; the old address no longer works)
 
 | Link | Opens |
 |---|---|
@@ -31,6 +31,12 @@ Queries contacts shown on the page: **Dr. Rohit Jethale, 93733 13346**, **Gaurav
   - Bigger text in the sponsors card.
   - Test registrations (any name containing "(delete me)") are hidden from the LIVE band and the jersey board and not counted. The rows are still in the sheet.
   - Jersey board: it no longer has its own scroll area, which stopped the page scrolling on Android when a swipe started on it. It shows the newest 30 jerseys, then "+ N more players in the auction pool".
+- **7 Dec changes:**
+  - Team owners: added Emke Mavericks and Stonewater Icons (6 teams).
+  - Sponsors: added ✨ Magical Sponsor, Nidhi & Shritam Navandar.
+  - Photo is now required (checked on the page; the Apps Script doesn't check it).
+  - Success screen: no Registration ID shown (it's still saved in the sheet). "For further queries, contact" with each name and number on its own line.
+  - Share preview (`og:image`, `og:url`) uses the full address https://colours-ccl.netlify.app.
 - **6 Dec changes:** fourth team owner "Cosmos Commandos"; the Team Owners band now scrolls the same way as the LIVE band; sample players removed, so the LIVE band and jersey board show real registrations only.
 - **Top title-sponsor strip removed (4 Dec):** the "Title sponsor Majestique Landmarks" pill under the hero logo is gone, since the sponsors card below lists it.
 - **Sponsors card (4 Dec):** "Our Sponsors" card with emojis. Title sponsor Majestique Landmarks (Preeti & Kailash Mundada), then Team, Jersey, Toss Ka Boss, Balls, 8 Ka Dum and Trophy sponsors. Edit them in `SPONSORS` in `config.js`.
@@ -81,7 +87,7 @@ The web app is deployed with **Execute as: Me** (it runs as the sheet owner's Go
 
 ## Hosting and publishing
 
-- Netlify site `loquacious-starlight-5feb20` builds from **`main` of `Prince6112/netlify-cricket`** (this repo). Pushing to `main` publishes in about 30 seconds. There is no build step; the repo root is published as is.
+- Netlify site `colours-ccl` builds from **`main` of `Prince6112/netlify-cricket`** (this repo). Pushing to `main` publishes in about 30 seconds. There is no build step; the repo root is published as is.
 - `Prince6112/cricket-form` (branch `claude/optimistic-dijkstra-mk2l2d`) holds a **copy** of the same files. Netlify does **not** build from it. Keep it in sync, or treat this repo as the only source.
 - `_redirects` makes `/boys` and `/girls` work. `netlify.toml` sets security headers and caching: scripts 5 minutes, `assets/` 1 day.
 - **Changing an image in `assets/`:** give it a new file name (e.g. `colours-logo-v3.webp`) and update the references. Otherwise phones keep showing the old copy from their cache. This is what made the old white-background logo still appear on Rohit's phone.

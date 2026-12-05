@@ -31,6 +31,7 @@ Queries contacts shown on the page: **Dr. Rohit Jethale, 93733 13346**, **Gaurav
   - Bigger text in the sponsors card.
   - Test registrations (any name containing "(delete me)") are hidden from the LIVE band and the jersey board and not counted. The rows are still in the sheet.
   - Jersey board: it no longer has its own scroll area, which stopped the page scrolling on Android when a swipe started on it. It shows the newest 30 jerseys, then "+ N more players in the auction pool".
+- **6 Dec changes:** fourth team owner "Cosmos Commandos"; the Team Owners band now scrolls the same way as the LIVE band; sample players removed, so the LIVE band and jersey board show real registrations only.
 - **Top title-sponsor strip removed (4 Dec):** the "Title sponsor Majestique Landmarks" pill under the hero logo is gone, since the sponsors card below lists it.
 - **Sponsors card (4 Dec):** "Our Sponsors" card with emojis. Title sponsor Majestique Landmarks (Preeti & Kailash Mundada), then Team, Jersey, Toss Ka Boss, Balls, 8 Ka Dum and Trophy sponsors. Edit them in `SPONSORS` in `config.js`.
 - **Bands:** gold "Team Owners" band and "LIVE" players band, scrolling across, below the hero.
@@ -46,7 +47,7 @@ Queries contacts shown on the page: **Dr. Rohit Jethale, 93733 13346**, **Gaurav
 - [ ] **Delete test data before launch:** the rows "TEST Boy (delete me)" (`CCL27-B-0001`) and "TEST Girl (delete me)" (`CCL27-G-0001`), plus any of Rohit's trial rows and their photos in the Drive folder "CCL 2027 Player Photos". Numbering restarts at 0001.
 - [x] **Team owner names** from Rohit → `TEAM_OWNERS` in `config.js` (5 Dec).
 - [ ] **Total number of jerseys** from Rohit → `TOTAL_JERSEYS` in `config.js`. This turns on "Sirf N jersey bachi!" and empty hangers.
-- [ ] **Sample players:** they show until 10 real players register. Remove `SAMPLE_PLAYERS` from `config.js` sooner if Rohit prefers.
+- [x] **Sample players removed** (6 Dec): `SAMPLE_PLAYERS` is empty.
 
 ### Open questions for Rohit
 - The blast word is "SWAGAT HAI!" (the reference video used "PADHARO!"). Keep it or change it?

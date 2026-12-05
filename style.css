@@ -304,7 +304,6 @@ textarea { resize: vertical; min-height: 84px; line-height: 1.4; }
 .band-run .ok { color: #34d07b; }
 .band-run em { font-style: normal; font-size: 16px; padding: 0 6px; color: var(--gold); }
 .band-live .band-run em { color: #e0322f; }
-.band-owners .band-run { animation-direction: reverse; }
 .band:hover .band-run { animation-play-state: paused; }
 @keyframes run { to { transform: translateX(-50%); } }
 @keyframes blink { 50% { opacity: .25; } }

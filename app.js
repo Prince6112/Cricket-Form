@@ -194,14 +194,22 @@
   }
   // every registered player's jersey on hangers; newest first, new arrivals swing in
   // newest jerseys only, so the board stays short and the page scrolls freely on phones
-  var BOARD_MAX = 30;
+  // ("Show all" opens the rest)
+  var BOARD_MAX = 60, boardAll = false, lastBoard = null;
+  var boardMore = document.getElementById("boardMore");
+  boardMore.addEventListener("click", function () {
+    boardAll = !boardAll;
+    if (lastBoard) renderBoard(lastBoard[0], lastBoard[1]);
+    if (!boardAll) board.scrollIntoView({ block: "start" });
+  });
   function renderBoard(list, realCount) {
+    lastBoard = [list, realCount];
     var first = shownKits === null, seen = {};
-    var more = Math.max(0, list.length - BOARD_MAX);
-    var boardMore = document.getElementById("boardMore");
-    boardMore.textContent = more ? "+ " + more + " more players in the auction pool 🏏" : "";
-    boardMore.hidden = !more;
-    var html = list.slice(0, BOARD_MAX).map(function (p) {
+    var extra = Math.max(0, list.length - BOARD_MAX);
+    boardMore.textContent = !extra ? "" : boardAll ? "Show fewer ▲" : "Show all " + list.length + " jerseys ▼";
+    boardMore.setAttribute("aria-expanded", boardAll ? "true" : "false");
+    boardMore.hidden = !extra;
+    var html = list.slice(0, boardAll ? list.length : BOARD_MAX).map(function (p) {
       var key = (p.n || "").toLowerCase() + "|" + p.j;
       seen[key] = 1;
       var isNew = !first && !shownKits[key];
@@ -211,7 +219,7 @@
     });
     var left = TOTAL_JERSEYS ? Math.max(0, TOTAL_JERSEYS - realCount) : 0;
     // empty hangers for the jerseys still available (capped so the board stays light)
-    for (var i = 0; i < Math.min(left, more ? 0 : 30); i++) {
+    for (var i = 0; i < Math.min(left, extra && !boardAll ? 0 : 30); i++) {
       html.push("<figure class=\"kit ghost\"><svg viewBox=\"0 -18 100 118\"><use href=\"#jerseyGhost\"/></svg><figcaption>Aapki?</figcaption></figure>");
     }
     board.innerHTML = html.join("");

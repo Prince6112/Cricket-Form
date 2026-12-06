@@ -34,7 +34,7 @@ window.CCL_CONFIG = {
 
   // Team owners, shown in the gold "Team Owners" band. Until names are added it says "Announcing soon".
   // Example: TEAM_OWNERS: ["Mr. Rohit Jethale", "Mr. Amit Shah"],
-  TEAM_OWNERS: ["Manibhadra Royals", "R N Fighters", "Mundada Mavericks", "Cosmos Commandos", "Emke Mavericks", "Stonewater Icons"],
+  TEAM_OWNERS: ["Manibhadra Royals", "R N Fighters", "Mundada Mavericks", "Cosmos Commandos", "EMKE Invincibles", "Stonewater Icons"],
 
   // Total jerseys available. When set (e.g. 99), the jersey board says "Sirf N jersey bachi!"
   // and shows empty hangers for the jerseys still free. 0 = no limit, it counts jerseys taken instead.

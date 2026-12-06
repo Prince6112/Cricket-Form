@@ -320,7 +320,10 @@ textarea { resize: vertical; min-height: 84px; line-height: 1.4; }
   padding: 4px 6px 10px;
   border: 1.5px solid rgba(201, 164, 58, .45); border-radius: 16px; background: rgba(0, 0, 0, .28);
 }
-.board-more { margin: 10px 0 0; text-align: center; color: #e8ecf5; font-weight: 600; font-size: 15px; }
+.board-more {
+  display: block; margin: 12px auto 0; padding: 10px 22px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-weight: 700; font-size: 15px; color: #0b1a4a; background: var(--gold); border: 0;
+}
 .board-more[hidden] { display: none; }
 .kit { position: relative; text-align: center; padding-top: 12px; margin: 0; }
 .kit::before { /* hanger rod: cells sit edge to edge, so the rods join into one bar per row */

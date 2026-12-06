@@ -30,7 +30,8 @@ Queries contacts shown on the page: **Dr. Rohit Jethale, 93733 13346**, **Gaurav
   - "Available for practice?" is hidden for non-playing members. The sheet gets "N/A" for them, because the live Apps Script still requires that field.
   - Bigger text in the sponsors card.
   - Test registrations (any name containing "(delete me)") are hidden from the LIVE band and the jersey board and not counted. The rows are still in the sheet.
-  - Jersey board: it no longer has its own scroll area, which stopped the page scrolling on Android when a swipe started on it. It shows the newest 30 jerseys, then "+ N more players in the auction pool".
+  - Jersey board: it no longer has its own scroll area, which stopped the page scrolling on Android when a swipe started on it. It shows the newest 60 jerseys and a "Show all" button for the rest.
+- **8 Dec changes:** "Emke Mavericks" renamed to "EMKE Invincibles". Jersey board shows the newest 60 (was 30, which hid Rohit's 36th jersey), then a "Show all N jerseys" button.
 - **7 Dec changes:**
   - Team owners: added Emke Mavericks and Stonewater Icons (6 teams).
   - Sponsors: added ✨ Magical Sponsor, Nidhi & Shritam Navandar.
